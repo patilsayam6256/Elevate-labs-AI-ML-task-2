@@ -1,0 +1,114 @@
+================================================================================
+EXPLORATORY DATA ANALYSIS REPORT - TITANIC DATASET
+================================================================================
+
+1. DATASET OVERVIEW
+   - Total Records: 891
+   - Total Features: 12
+   - Target Variable: Survived (0 = Did not survive, 1 = Survived)
+   - Overall Survival Rate: 38.38%
+
+2. DATA QUALITY ASSESSMENT
+   Missing Values:
+   - Age: 177 missing (19.87%)
+   - Cabin: 687 missing (77.10%) - Too much missing, not useful
+   - Embarked: 2 missing (0.22%)
+   Recommendation: Drop Cabin column, impute Age using median or KNN
+
+3. KEY FINDINGS & PATTERNS
+
+   A. Passenger Characteristics:
+      - Average Age: 29.70 years
+      - Age Range: 0.42 to 80 years
+      - Most passengers boarded from Southampton (S: 644/889)
+      - Gender Distribution: Male 64.7%, Female 35.3%
+
+   B. Survival Patterns (Critical Insights):
+      - Gender: Female survival 74.2%, Male survival 18.89% (Strong indicator)
+      - Class 1: 62.96% survival rate
+      - Class 2: 47.28% survival rate
+      - Class 3: 24.24% survival rate
+      - Children (0-12): 57.97% survival rate
+      - Adults 65+: Only 12.5% survival rate
+      - Solo travelers: 30.35% survival rate
+      - Small families (2-4): 57.88% survival rate
+      - Large families (5+): 16.13% survival rate
+      - High fare: 58.11% survival rate
+      - Very low fare: 20.67% survival rate
+
+   C. Distribution Characteristics:
+      - Age: Slightly right-skewed (skewness: 0.3891)
+      - Fare: Highly right-skewed (skewness: 4.7873)
+      - SibSp: Extremely right-skewed (skewness: 3.6954)
+      - Parch: Extremely right-skewed (skewness: 2.7491)
+      - Most passengers traveled alone or with 1 family member
+
+4. CORRELATION ANALYSIS
+   Strongest Correlations with Survival:
+   - Fare: +0.2573 (Positive)
+   - Pclass: -0.3385 (Negative - lower class = lower survival)
+   - Age: -0.0772 (Negative - younger = higher survival)
+   - SibSp: -0.0353 (Weak negative)
+   - Parch: +0.0816 (Weak positive)
+
+   Multicollinearity Notes:
+   - Pclass and Fare: -0.5495 (Strong negative correlation)
+   - Pclass and Age: -0.3692 (Moderate negative)
+   - SibSp and Parch: +0.4148 (Moderate positive)
+
+5. ANOMALIES & OUTLIERS DETECTED
+   - Fare Distribution: 3 passengers with fare > 300 (extreme outliers)
+   - Age: Oldest passenger was 80 years old
+   - Youngest passenger: 0.42 years (infant)
+   - SibSp outlier: 1 passenger with 8 siblings/spouses
+   - Parch outlier: 1 passenger with 6 parents/children
+   - Several passengers paid 0 fare (potential data quality issue)
+
+6. FEATURE ENGINEERING RECOMMENDATIONS
+   - Create Family Size feature: SibSp + Parch + 1
+   - Create Title feature: Extract from Name column
+   - Create IsChild, IsElderly features: Age-based
+   - Create FarePerPerson: Fare / Family Size
+   - Bin Fare and Age into categorical groups
+
+7. INTERVIEW QUESTIONS ANSWERS
+
+   Q1. What is the purpose of EDA?
+   A: EDA helps understand data structure, distribution, relationships,
+      and identify patterns/anomalies before modeling. It reveals potential
+      predictors and data quality issues.
+
+   Q2. How do boxplots help in understanding a dataset?
+   A: Boxplots show median, quartiles, IQR, and outliers. In Titanic data,
+      boxplots revealed fare outliers and age distribution differences
+      between survivors and non-survivors.
+
+   Q3. What is correlation and why is it useful?
+   A: Correlation measures linear relationship between variables (-1 to +1).
+      In Titanic, correlation showed Pclass (-0.34) and Fare (+0.26)
+      are useful predictors of survival.
+
+   Q4. How do you detect skewness in data?
+   A: Skewness = 0 (symmetric), >0 (right-skewed), <0 (left-skewed).
+      Titanic Fare (4.79) is highly right-skewed, most passengers paid low
+      fares with few premium passengers.
+
+   Q5. What is multicollinearity?
+   A: High correlation between features causes multicollinearity, affecting
+      model interpretation. Pclass-Fare (-0.55) shows multicollinearity
+      that may need addressing in predictive models.
+
+   Q6. What tools do you use for EDA?
+   A: Used Pandas (statistics), Matplotlib/Seaborn (visualizations),
+      NumPy (calculations). These tools created histograms, boxplots,
+      heatmaps, and correlation matrices.
+
+   Q7. Can you explain a time when EDA helped find a problem?
+   A: EDA revealed 687 missing Cabin values (77%), indicating this feature
+      shouldn't be used. Also discovered extreme fare outliers (>300)
+      suggesting data quality issues worth investigating.
+
+   Q8. What is the role of visualization in ML?
+   A: Visualizations reveal patterns, relationships, and distributions that
+      inform feature selection and model design. Titanic visualizations showed
+      clear survival disparities by gender and class.

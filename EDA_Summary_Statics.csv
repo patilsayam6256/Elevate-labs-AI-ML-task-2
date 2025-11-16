@@ -1,0 +1,28 @@
+Metric,Value
+Total Records,891
+Total Features,12
+Survival Rate (%),38.38
+Avg Age (years),29.70
+Avg Fare ($),32.20
+Male Count,577
+Female Count,314
+Class 1 Survival Rate (%),62.96
+Class 2 Survival Rate (%),47.28
+Class 3 Survival Rate (%),24.24
+Female Survival Rate (%),74.20
+Male Survival Rate (%),18.89
+Child (0-12) Survival Rate (%),57.97
+Elderly (65+) Survival Rate (%),12.50
+Solo Traveler Survival Rate (%),30.35
+Small Family Survival Rate (%),57.88
+Large Family Survival Rate (%),16.13
+High Fare Survival Rate (%),58.11
+Low Fare Survival Rate (%),20.67
+Correlation: Pclass vs Survived,-0.3385
+Correlation: Fare vs Survived,0.2573
+Correlation: Age vs Survived,-0.0772
+Skewness: Age,0.3891
+Skewness: Fare,4.7873
+Missing Values: Age (%),19.87
+Missing Values: Cabin (%),77.10
+Missing Values: Embarked (%),0.22
